@@ -1,0 +1,104 @@
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/alegreya-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Brand palette */
+:root {
+  --primary: #008080;
+  --secondary: #093a3e;
+  --gray-light: #f5f5f5;
+  --white: #ffffff;
+  --header-height: 90px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+
+body {
+  background: var(--white);
+  color: var(--secondary);
+  font: 1.25rem/1.55 "Alegreya Sans", sans-serif;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { color: var(--primary); line-height: 1.2; }
+h1 { font-size: 3.5rem; }
+h2 { margin-bottom: 1.25rem; font-size: 2.25rem; }
+h3 { font-size: 1.5rem; }
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: 0.5rem 1rem; background: var(--white); }
+.skip:focus { top: 1rem; }
+
+.header { position: sticky; top: 0; z-index: 10; background: var(--primary); }
+.header-row { display: flex; justify-content: space-between; align-items: center; height: var(--header-height); }
+.header-logo { color: var(--white); }
+.header-logo img { width: 210px; }
+.header nav { display: flex; gap: 1.75rem; }
+.header nav a { padding-block: 0.5rem; color: var(--white); font-weight: 700; text-decoration: none; }
+.header nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* The portrait has a white ground, so it stands directly on the white page */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; padding-top: 2rem; }
+.hero p { max-width: 24ch; margin-top: 0.75rem; font-size: 1.75rem; line-height: 1.35; }
+
+.about { padding-block: 4.5rem; background: var(--gray-light); }
+.about-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 3.5rem; align-items: start; }
+.about p + p { margin-top: 1rem; }
+.about img { margin-top: 4rem; }
+
+.procedures { padding-block: 4.5rem; }
+.procedures ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3.5rem; list-style: none; }
+
+.contact { padding-bottom: 4.5rem; }
+.contact h2 { margin-bottom: 0.5rem; }
+
+.footer { padding-block: 1.5rem; background: var(--secondary); color: var(--white); font-size: 1.1rem; }
+
+.not-found {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: 1.5rem;
+  background: var(--primary);
+  text-align: center;
+}
+.not-found img { width: 260px; }
+.not-found h1 { max-width: 24ch; font-size: 2rem; }
+.not-found h1, .not-found a { color: var(--white); }
+
+@media (max-width: 800px) {
+  :root { --header-height: 112px; }
+  .header-row { flex-direction: column; justify-content: center; }
+  .header-logo img { width: 160px; }
+  .header nav { gap: 1.4rem; }
+
+  .hero, .about-grid, .procedures ul { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 2.75rem; }
+  h2 { font-size: 2rem; }
+  .hero { gap: 1rem; }
+  .hero p { max-width: none; font-size: 1.5rem; }
+  .about, .procedures { padding-block: 3rem; }
+  .about-grid { gap: 2rem; }
+  .about img { margin-top: 0; }
+  .contact { padding-bottom: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
